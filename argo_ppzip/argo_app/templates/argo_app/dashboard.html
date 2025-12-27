@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marine-Minds</title>
+    <link rel="icon" type="image/png" href="../../static/argo_app/images/wave.png"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="{% static 'argo_app/css/style.css' %}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="{% static 'argo_app/images/wave.png' %}" alt="FloatChat Logo" class="float-chat-logo">
+                <h1>Marine-Minds</h1>
+            </div>
+
+            <div id="kpi-card-container">
+                <div class="kpi-card-sidebar"><i class='bx bx-broadcast'></i><div class="kpi-text"><div class="kpi-value" id="sb-active-floats">0</div><div class="kpi-label">Active Floats</div></div></div>
+                <div class="kpi-card-sidebar"><i class='bx bx-layer'></i><div class="kpi-text"><div class="kpi-value" id="sb-total-profiles">0</div><div class="kpi-label">Total Profiles</div></div></div>
+                <div class="kpi-card-sidebar"><i class='bx bx-tachometer'></i><div class="kpi-text"><div class="kpi-value" id="sb-measurements">0</div><div class="kpi-label">Measurements</div></div></div>
+                <div class="kpi-card-sidebar"><i class='bx bx-test-tube'></i><div class="kpi-text"><div class="kpi-value" id="sb-bgc-floats">0</div><div class="kpi-label">BGC Floats</div></div></div>
+            </div>
+
+            <div id="filter-container">
+                <h4>Filters</h4>
+                <label for="date-range">Date Range</label>
+                <select id="date-range"><option>All Time</option></select>
+                <label for="float-type">Float Type</label>
+                <select id="float-type"><option>All Types</option></select>
+                <label for="activity-level">Activity Level</label>
+                <select id="activity-level"><option>All Activity</option></select>
+                <button class="apply-filters-btn">Apply Filters</button>
+            </div>
+        </aside>
+
+        <main class="main-content"> 
+            
+            <div id="map-container"></div>
+            
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3 id="chart-title">Float Profile</h3>
+                    <div class="chart-tabs">
+                        <button class="chart-tab-btn active" data-chart-type="depth_profile">Depth Profile</button>                    </div>
+                    <div class="cycle-selector-container" style="display: none;">
+                        <label for="cycle-selector">Cycle:</label>
+                        <select id="cycle-selector" class="cycle-selector">
+                            <option value="">Loading cycles...</option>
+                        </select>
+                    </div>
+                    <div class="system-status"><span class="status-dot"></span>System Active</div>
+                </div>
+                <div class="canvas-wrapper">
+                    <div id="loading-overlay" class="loading-overlay hidden">
+                        <div class="loading-spinner"></div>
+                    </div>
+                    <canvas id="profileChart"></canvas>
+                </div>
+            </div>
+
+            <div id="info-panel-container"></div> 
+            
+            <div id="bgc-chart-panel" class="panel-box"> 
+                <div class="chart-header">
+                    <h3 id="bgc-chart-title">BGC Profile (Oxygen, pH, etc.)</h3>
+                </div>
+                <div class="canvas-wrapper">
+                    <div id="bgc-loading-overlay" class="loading-overlay hidden">
+                        <div class="loading-spinner"></div>
+                    </div>
+                    <canvas id="bgcChart"></canvas>
+                </div>
+            </div>
+            
+            <div id="chatbot-main-container">
+                <img id="chatbot-logo" src="{% static 'argo_app/images/wave.png' %}" alt="Chatbot Logo">
+                
+                <div class="chatbot-content-wrapper">
+    <div class="chatbot-header">
+        <div> <h4>ARGOZ AI</h4>
+            <p class="chatbot-subtitle">ARGO Ocean Data Assistant</p>
+        </div>
+        <button id="chatbot-close-btn" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chatbot-messages">
+        <p>Welcome! Click a float on the map to see its data.</p>
+    </div>
+    <div class="chatbot-prompts">
+        <button>Show salinity profiles near the equator</button>
+        <button>What are the temperature trends in the Arabian Sea?</button>
+    </div>
+    <div class="chatbot-input-container">
+        <input type="text" id="chatbot-user-input" placeholder="Type your question here..." />
+        <button id="chatbot-send-btn">Send</button>
+    </div>
+</div>
+            </div>
+        </main>
+    </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script src="{% static 'argo_app/js/config.js' %}"></script>
+    <script src="{% static 'argo_app/js/modules/api.js' %}"></script>
+    <script src="{% static 'argo_app/js/modules/map.js' %}"></script>
+    <script src="{% static 'argo_app/js/modules/chart.js' %}"></script>
+    <script src="{% static 'argo_app/js/modules/sidebar.js' %}"></script>
+    <script src="{% static 'argo_app/js/modules/infoPanel.js' %}"></script>
+    <script src="{% static 'argo_app/js/modules/chatbot.js' %}"></script>
+    <script src="{% static 'argo_app/js/modules/bgc-chart.js' %}"></script>
+    <script src="{% static 'argo_app/js/main.js' %}"></script>
+    
+</body>
+</html>

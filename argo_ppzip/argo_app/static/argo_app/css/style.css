@@ -1,0 +1,690 @@
+/* style.css - Consolidated & Final Version */
+
+/* 1. White Theme Color Palette */
+:root {
+    --bg-primary: #FFFFFF;      
+    --bg-secondary: #F7F9FC;    
+    --text-primary: #212529;         
+    --text-secondary: #6C757D;       
+    --border-color: #E9ECEF;    
+    --accent-color: #007BFF;       
+    --active-color: #28A745;       
+    --dark-panel-bg: #212529;
+    --dark-panel-text: #FFFFFF;
+}
+
+/* 2. Base Styles */
+body {
+    margin: 0;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    overflow-y: auto;
+}
+
+/* 3. Main Layout */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    height: 100vh;
+}
+
+/* 4. Sidebar Styling */
+.sidebar {
+    background-color: var(--bg-primary);
+    padding: 24px;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow-y: auto;
+}
+
+.sidebar-header { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    padding-bottom: 24px; 
+    border-bottom: 1px solid var(--border-color); 
+}
+
+.sidebar-header .float-chat-logo { 
+    width: 32px; 
+    height: 32px; 
+}
+
+.sidebar-header h1 { 
+    margin: 0; 
+    font-size: 1.5rem; 
+}
+
+/* KPI Cards */
+#kpi-card-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.kpi-card-sidebar {
+    background-color: var(--dark-panel-bg);
+    color: var(--dark-panel-text);
+    padding: 16px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    min-height: 80px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.kpi-card-sidebar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.kpi-card-sidebar i {
+    font-size: 1.8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.kpi-card-sidebar .kpi-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.kpi-card-sidebar .kpi-label {
+    font-size: 0.8rem;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+/* Filter Container */
+#filter-container { 
+    padding-bottom: 24px; 
+}
+
+#filter-container h4 { 
+    margin: 0 0 12px 0; 
+}
+
+#filter-container label { 
+    font-size: 0.8rem; 
+    font-weight: 500; 
+    color: var(--text-secondary); 
+    margin-top: 10px; 
+    display: block; 
+}
+
+#filter-container select { 
+    width: 100%; 
+    padding: 10px; 
+    margin-top: 4px; 
+    border: 1px solid var(--border-color); 
+    border-radius: 6px; 
+    background-color: var(--bg-primary); 
+}
+
+.apply-filters-btn { 
+    width: 100%; 
+    padding: 12px; 
+    margin-top: 20px; 
+    background-color: var(--accent-color); 
+    color: white; 
+    border: none; 
+    border-radius: 6px; 
+    font-size: 1rem; 
+    font-weight: 500; 
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.apply-filters-btn:hover {
+    background-color: #0056b3;
+}
+
+/* 5. Main Content Layout (2x2 Grid) */
+.main-content {
+    padding: 24px;
+    display: grid;
+    grid-template-rows: 50% 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    height: calc(100vh - 48px);
+}
+
+/* Map Container (TOP LEFT) */
+#map-container { 
+    grid-column: 1 / 2; 
+    grid-row: 1 / 2;     
+    border-radius: 8px; 
+    overflow: hidden; 
+    background-color: #e9ecef;
+    min-height: 300px;
+}
+
+/* Chart Container (CTD Chart - TOP RIGHT) */
+.chart-container { 
+    grid-column: 2 / 3; 
+    grid-row: 1 / 2;     
+    display: flex; 
+    flex-direction: column; 
+    background-color: var(--bg-primary); 
+    border: 1px solid var(--border-color); 
+    border-radius: 8px; 
+    padding: 16px; 
+    min-height: 300px;
+}
+
+.chart-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 40px;
+}
+
+.chart-header h3 { 
+    margin: 0; 
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Chart Tabs */
+.chart-tabs {
+    display: flex;
+    gap: 6px;
+}
+
+.chart-tab-btn {
+    padding: 5px 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.chart-tab-btn:hover {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+.chart-tab-btn.active {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+/* Cycle Selector */
+.cycle-selector-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.cycle-selector-container label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.cycle-selector {
+    padding: 4px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--bg-primary);
+    font-size: 0.8rem;
+    cursor: pointer;
+    min-width: 100px;
+    max-width: 120px;
+}
+
+.cycle-selector:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.system-status { 
+    display: flex; 
+    align-items: center; 
+    gap: 6px; 
+    color: var(--active-color); 
+    font-weight: 500;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.status-dot { 
+    width: 8px; 
+    height: 8px; 
+    background-color: var(--active-color); 
+    border-radius: 50%; 
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.canvas-wrapper { 
+    flex-grow: 1; 
+    position: relative; 
+    min-height: 200px;
+}
+
+#profileChart {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    border-radius: 6px;
+}
+
+.loading-overlay.hidden {
+    display: none;
+}
+
+.loading-spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--border-color);
+    border-top: 3px solid var(--accent-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 6. Info Panel Styling (BOTTOM LEFT) */
+#info-panel-container {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;    
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+}
+
+.float-details-panel h3 { 
+    font-size: 1.3rem; 
+    margin: 0; 
+    display: flex; 
+    align-items: center; 
+}
+
+.float-details-panel .status-tag { 
+    font-size: 0.7rem; 
+    font-weight: 500; 
+    padding: 3px 8px; 
+    border-radius: 12px; 
+    margin-left: 10px; 
+}
+
+.status-tag.Active { 
+    background-color: var(--active-color); 
+    color: white; 
+}
+
+.status-tag.Inactive { 
+    background-color: #6c757d; 
+    color: white; 
+}
+
+.float-details-panel .info-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 12px; 
+    margin-top: 16px; 
+    padding-bottom: 16px; 
+    border-bottom: 1px solid var(--border-color); 
+}
+
+.float-details-panel .info-label { 
+    font-size: 0.65rem; 
+    color: var(--text-secondary); 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px; 
+    margin: 0;
+}
+
+.float-details-panel .info-value { 
+    font-size: 0.9rem; 
+    font-weight: 500; 
+    margin-top: 2px; 
+    margin-bottom: 0;
+}
+
+.float-actions-panel { 
+    display: flex; 
+    gap: 8px; 
+    margin-top: 16px; 
+    flex-wrap: wrap;
+}
+
+.details-action-btn { 
+    flex: 1; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 6px; 
+    background-color: var(--bg-secondary); 
+    color: var(--text-primary); 
+    border: 1px solid var(--border-color); 
+    padding: 8px 10px; 
+    border-radius: 6px; 
+    font-size: 0.8rem; 
+    font-weight: 500; 
+    cursor: pointer; 
+    transition: all 0.2s ease;
+    min-width: 100px;
+}
+
+.details-action-btn:hover { 
+    transform: translateY(-1px); 
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1); 
+    border-color: var(--accent-color); 
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.details-action-btn i { 
+    font-size: 0.9rem; 
+}
+
+.details-action-btn.active { 
+    background-color: var(--accent-color); 
+    color: white; 
+    border-color: var(--accent-color); 
+}
+
+.panel-fade-out {
+    opacity: 0.3;
+    transition: opacity 0.15s ease;
+}
+
+/* 7. Chatbot Styling (Original internal styles - Retained for expanded state) */
+#chatbot-main-container h4 { margin: 0; font-size: 1.1rem;  margin-bottom: 4px !important; }
+#chatbot-main-container .chatbot-subtitle { font-size: 0.8rem; color: var(--text-secondary); margin: 0 !important; }
+#chatbot-main-container .chatbot-messages { 
+    background-color: var(--bg-secondary); padding: 12px; border-radius: 6px; 
+    font-size: 0.85rem; border: 1px solid var(--border-color); 
+    min-height: 80px; overflow-y: auto;
+}
+#chatbot-main-container .chatbot-prompts { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+#chatbot-main-container .chatbot-prompts button { 
+    background-color: var(--bg-secondary); border: 1px solid var(--border-color); 
+    padding: 8px; border-radius: 4px; text-align: left; cursor: pointer; 
+    font-size: 0.8rem; transition: background-color 0.2s ease;
+}
+#chatbot-main-container .chatbot-prompts button:hover { background-color: #e9ecef; border-color: var(--accent-color); }
+
+/* 8. Responsive Design (Retained) */
+@media (max-width: 1200px) {
+    .dashboard-container { grid-template-columns: 300px 1fr; }
+    .sidebar { padding: 20px; }
+    .main-content { padding: 20px; gap: 20px; }
+    .chart-header { gap: 10px; }
+}
+@media (max-width: 900px) {
+    .dashboard-container { display: flex; flex-direction: column; height: auto; min-height: 100vh; }
+    .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-color); padding: 16px; }
+    .main-content { 
+        display: flex; flex-direction: column; padding: 16px; gap: 16px; height: auto; 
+    }
+    /* Grid items stack vertically on small screens */
+    #map-container, .chart-container, #info-panel-container, #bgc-chart-panel {
+        width: 100%; min-height: 300px; grid-column: auto; grid-row: auto;
+    }
+    .chart-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .chart-tabs { width: 100%; justify-content: space-between; }
+    .cycle-selector-container { width: 100%; justify-content: space-between; margin-left: 0; }
+    .cycle-selector { min-width: 120px; }
+    .float-actions-panel { flex-direction: column; }
+    .details-action-btn { width: 100%; min-width: auto; }
+}
+@media (max-width: 600px) {
+    .sidebar-header h1 { font-size: 1.2rem; }
+    #kpi-card-container { grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); gap: 8px; }
+    .main-content { padding: 12px; gap: 12px; }
+    .chart-container, #info-panel-container, #bgc-chart-panel { padding: 12px; }
+    .chart-header h3 { font-size: 1rem; }
+    .chart-tab-btn { font-size: 0.7rem; padding: 4px 8px; }
+    .cycle-selector-container label { font-size: 0.75rem; }
+    .cycle-selector { font-size: 0.75rem; min-width: 100px; }
+    .details-action-btn { font-size: 0.75rem; padding: 6px 8px; }
+    .float-details-panel h3 { font-size: 1.1rem; }
+    .float-details-panel .info-grid { grid-template-columns: 1fr; gap: 8px; }
+}
+
+
+/* --- NEW/MODIFIED STYLES FOR BGC CHART AND FLOATING CHAT --- */
+
+/* BGC Chart Panel (BOTTOM RIGHT) */
+#bgc-chart-panel {
+    grid-column: 2 / 3; 
+    grid-row: 2 / 3;     /* Occupies the space chatbot left */
+    background-color: var(--bg-primary); 
+    border: 1px solid var(--border-color); 
+    border-radius: 8px; 
+    padding: 16px; 
+    display: flex; 
+    flex-direction: column; 
+    min-height: 200px;
+}
+
+/* =================================================================== */
+/* 7. CHATBOT STYLING (REVISED AND CORRECTED)                          */
+/* =================================================================== */
+
+/* 7.1. Collapsed State (The Floating Icon) */
+#chatbot-main-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    
+    /* Circle dimensions */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    
+    /* Layout for centering the logo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Appearance */
+    background-color: var(--accent-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+}
+
+/* 7.2. Expanded State (The Full Chat Panel) */
+#chatbot-main-container.expanded {
+    width: 380px;
+    height: 500px;
+    border-radius: 12px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    padding: 16px;
+    align-items: flex-start; /* Aligns content wrapper to top */
+    justify-content: flex-start;
+}
+
+/* 7.3. The Logo Image */
+#chatbot-logo {
+    width: 32px;
+    height: 32px;
+    transition: opacity 0.2s;
+}
+
+/* Hide the logo when the panel is expanded */
+#chatbot-main-container.expanded #chatbot-logo {
+    display: none;
+}
+
+/* 7.4. The Content Wrapper (THE CRITICAL FIX) */
+.chatbot-content-wrapper {
+    /* Hidden by default when chatbot is collapsed */
+    display: none; 
+    width: 100%;
+    height: 100%;
+}
+
+/* When the panel is expanded, the wrapper becomes a flex container */
+#chatbot-main-container.expanded .chatbot-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Adds nice spacing between internal elements */
+}
+
+/* 7.5. Internal Chat Elements (Only visible when expanded) */
+
+#chatbot-main-container.expanded h4 { 
+    margin: 0; 
+    font-size: 1.1rem; 
+}
+
+#chatbot-main-container.expanded .chatbot-subtitle { 
+    font-size: 0.8rem; 
+    color: var(--text-secondary); 
+    margin: -8px 0 0 0; /* Adjusted margin for better look */
+}
+
+#chatbot-main-container.expanded .chatbot-messages {
+    flex-grow: 1; /* This makes the message area fill the available space */
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 0.85rem;
+    overflow-y: auto; /* Allows scrolling for long chats */
+    min-height: 100px; 
+}
+
+#chatbot-main-container.expanded .chatbot-prompts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#chatbot-main-container.expanded .chatbot-prompts button {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    padding: 8px;
+    border-radius: 4px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background-color 0.2s ease;
+}
+
+#chatbot-main-container.expanded .chatbot-prompts button:hover {
+    background-color: #e9ecef;
+    border-color: var(--accent-color);
+}
+
+#chatbot-main-container.expanded .chatbot-input-container {
+    display: flex;
+    gap: 8px;
+}
+
+#chatbot-main-container.expanded #chatbot-user-input {
+    flex-grow: 1;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+}
+
+#chatbot-main-container.expanded #chatbot-user-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+#chatbot-main-container.expanded #chatbot-send-btn {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 0 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+#chatbot-main-container.expanded #chatbot-send-btn:hover {
+    background-color: #0056b3;
+}
+/* Add these new styles inside your chatbot CSS section (7.5) */
+
+/* NEW: Styles for the header within the expanded chat panel */
+#chatbot-main-container.expanded .chatbot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+}
+
+/* NEW: Close button ('X') styling */
+#chatbot-close-btn {
+    background: transparent;
+    border: none;
+    font-size: 26px;      /* Makes the 'X' larger */
+    font-weight: 300;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+}
+
+#chatbot-close-btn:hover {
+    color: var(--text-primary);
+}
+
+/* UPDATE this existing rule to use a slightly larger gap for better spacing */
+#chatbot-main-container.expanded .chatbot-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Increased gap for better spacing with the new header */
+}

@@ -1,0 +1,19 @@
+# --- System & Python Basics ---
+__pycache__/
+*.pyc
+
+# --- Virtual Environment (The 3GB folder) ---
+myvenv/
+
+# --- Security (NEVER upload this) ---
+.env
+
+# --- Generated Data & Indexes ---
+# These are likely generated when the code runs.
+# If you upload them, they will cause merge conflicts later.
+state_lastmod.json
+faiss_index.index
+
+# --- Optional: Results/Data ---
+# If this csv/excel file is very large or auto-generated, uncomment the line below:
+# bgc_verification_res*.csv
